@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react'
+import { useState, useRef } from 'react'
 import GridCell from './GridCell'
 import './GridCell.css'
 import './GridAnswerArea.css'
@@ -30,23 +30,41 @@ function GridAnswerArea({
 
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const gridWrapperRef = useRef<HTMLDivElement>(null)
+  const isComposingRef = useRef(false)
 
   const chars = [...text]
   const nonSpaceCount = chars.filter((c) => c.trim() !== '').length
 
-  const syncFromTextarea = useCallback(() => {
-    const ta = textareaRef.current
-    if (!ta) return
+  const cleanWhitespace = (ta: HTMLTextAreaElement) => {
+    const raw = ta.value
+    const cleaned = raw.replace(/\s/g, '')
+    if (cleaned !== raw) {
+      const cursorBefore = ta.selectionStart
+      const removedBeforeCursor = raw
+        .slice(0, cursorBefore)
+        .replace(/\s/g, '').length
+      ta.value = cleaned
+      ta.setSelectionRange(removedBeforeCursor, removedBeforeCursor)
+    }
+  }
+
+  const syncState = (ta: HTMLTextAreaElement) => {
+    // 不在 IME 组合中输入时，清除输入法自动插入的空白字符（如数字前后的空格）
+    if (!isComposingRef.current) {
+      cleanWhitespace(ta)
+    }
     setText(ta.value)
     setCursorPos(ta.selectionStart)
-    if (isComposing) {
+    if (isComposingRef.current) {
       setCompStart(ta.selectionStart)
       setCompEnd(ta.selectionEnd)
     }
-  }, [isComposing])
+  }
 
   const handleInput = () => {
-    syncFromTextarea()
+    const ta = textareaRef.current
+    if (!ta) return
+    syncState(ta)
   }
 
   const handleKeyUp = () => {
@@ -56,6 +74,7 @@ function GridAnswerArea({
   }
 
   const handleCompositionStart = () => {
+    isComposingRef.current = true
     setIsComposing(true)
     const ta = textareaRef.current
     if (ta) {
@@ -72,11 +91,15 @@ function GridAnswerArea({
   }
 
   const handleCompositionEnd = () => {
+    isComposingRef.current = false
     setIsComposing(false)
     setCompStart(-1)
     setCompEnd(-1)
+
     const ta = textareaRef.current
     if (ta) {
+      // 组合结束后清除 IME 自动插入的空白字符
+      cleanWhitespace(ta)
       setText(ta.value)
       setCursorPos(ta.selectionStart)
     }

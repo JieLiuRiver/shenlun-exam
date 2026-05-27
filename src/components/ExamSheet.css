@@ -1,0 +1,91 @@
+.exam-sheet {
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.exam-sheet-inner {
+  background: #fdf8f2;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 8px 32px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e0d8cc;
+  border-radius: 2px;
+  padding: 0 0 8px;
+}
+
+.exam-page {
+  min-height: auto;
+}
+
+.question-divider {
+  margin: 8px 24px;
+  border-top: 2px dashed #d4453b;
+  position: relative;
+}
+
+.question-divider::after {
+  content: "※  以  下  为  第  二  题  作  答  区  域  ※";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fdf8f2;
+  padding: 0 16px;
+  font-size: 12px;
+  color: #d4453b;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* ===== 第二页：大作文 ===== */
+.exam-page-2 {
+  page-break-before: always;
+}
+
+.page-2-header {
+  text-align: center;
+  padding: 16px 0 0;
+  border-bottom: 2px solid #1a1a1a;
+  margin: 0 24px;
+}
+
+.exam-subject-secondary {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.header-fields-simple {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  font-size: 13px;
+  color: #555;
+  padding-bottom: 8px;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .exam-sheet {
+    padding: 0;
+    gap: 0;
+  }
+
+  .exam-sheet-inner {
+    box-shadow: none;
+    border: none;
+  }
+
+  .exam-page-2 {
+    page-break-before: always;
+  }
+}

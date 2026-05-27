@@ -1,0 +1,106 @@
+.answer-area {
+  width: 100%;
+  padding: 0 20px 16px;
+}
+
+.answer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 4px 8px;
+  border-bottom: 2px solid #d4453b;
+  margin-bottom: 12px;
+}
+
+.answer-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #1a1a1a;
+}
+
+.answer-topic {
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+}
+
+.answer-instruction {
+  font-size: 11px;
+  color: #aaa;
+}
+
+.word-count {
+  font-size: 13px;
+  color: #555;
+}
+
+.word-count strong {
+  color: #d4453b;
+  font-size: 16px;
+}
+
+.grid-outer {
+  display: flex;
+  justify-content: center;
+}
+
+.grid-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 8px 0;
+}
+
+.grid-wrapper {
+  position: relative;
+  width: fit-content;
+}
+
+.grid-container {
+  display: grid;
+  background: #fff;
+  padding: 0;
+  border: 2px solid #d4453b;
+  user-select: none;
+}
+
+.word-markers {
+  position: absolute;
+  right: -48px;
+  top: 0;
+  width: 42px;
+  pointer-events: none;
+}
+
+.word-marker {
+  position: absolute;
+  right: 0;
+  font-size: 10px;
+  color: #d4453b;
+  white-space: nowrap;
+  line-height: 32px;
+}
+
+.hidden-textarea {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 10;
+  cursor: text;
+  resize: none;
+  border: none;
+  outline: none;
+  overflow: hidden;
+  white-space: pre;
+  font-size: 20px;
+  line-height: 32px;
+  font-family: "STKaiti", "KaiTi", "楷体", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", serif;
+  -webkit-user-select: text;
+  user-select: text;
+}

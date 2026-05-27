@@ -1,0 +1,23 @@
+.footer {
+  padding: 8px 24px 16px;
+}
+
+.footer-seal-line {
+  text-align: center;
+  padding: 8px 0;
+  border-top: 1px dashed #d4453b;
+  border-bottom: 1px dashed #d4453b;
+  margin-bottom: 8px;
+}
+
+.seal-text {
+  font-size: 12px;
+  color: #999;
+  letter-spacing: 4px;
+}
+
+.footer-page {
+  text-align: center;
+  font-size: 13px;
+  color: #555;
+}

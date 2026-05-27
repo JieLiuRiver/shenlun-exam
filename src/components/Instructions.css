@@ -1,0 +1,24 @@
+.instructions {
+  padding: 16px 28px;
+  border-bottom: 1px dashed #d4453b;
+}
+
+.instructions-title {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+}
+
+.instructions-list {
+  padding-left: 20px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #555;
+}
+
+.instructions-list li {
+  margin-bottom: 2px;
+}
